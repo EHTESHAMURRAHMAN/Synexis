@@ -1,0 +1,20 @@
+.audiences { position: relative; overflow: clip; background: transparent; padding: clamp(90px, 10vw, 140px) 0; }
+.audiences h2 { max-width: 15em; }
+.audiences ul { margin-top: 48px; }
+.audiences li { border-top: 1.5px solid rgb(193 224 252 / .5); }
+.audiences li:last-child { border-bottom: 1.5px solid rgb(193 224 252 / .5); }
+.audiences a { position: relative; display: grid; grid-template-columns: 76px 1.25fr 1.35fr 190px; gap: 28px; align-items: center; min-height: 118px; padding: 18px 0; text-decoration: none; transition: color .25s, padding .35s cubic-bezier(.2, .8, .2, 1); }
+.audiences a::before { content: ''; position: absolute; inset: -1px calc(50% - 50vw); background: var(--white); transform: scaleY(0); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.audiences a > * { position: relative; }
+.audiences a:hover, .audiences a:focus-visible { color: var(--navy); padding-inline: 20px; }
+.audiences a:hover::before, .audiences a:focus-visible::before { transform: none; }
+.audience-orb { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #fff 18%, #e0f0fe 52%, #96cafb); box-shadow: 0 0 30px rgb(154 204 251 / .75); color: var(--navy); }
+.audience-orb .icon { width: 46px; height: 46px; }
+.audiences h3 { font-size: clamp(21px, 2.1vw, 30px); font-weight: 720; font-stretch: 114%; line-height: 1.12; text-wrap: balance; }
+.audience-service { justify-self: end; font-size: 16px; font-weight: 650; text-align: right; line-height: 1.25; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 1000px) {
+  .audiences a { grid-template-columns: 60px 1fr; gap: 8px 18px; padding: 24px 0; }
+  .audience-orb { width: 60px; height: 60px; }
+  .audience-orb .icon { width: 36px; height: 36px; }
+  .audiences p, .audience-service { grid-column: 2; justify-self: start; text-align: left; }
+}

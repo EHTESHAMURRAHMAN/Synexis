@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synexis Labs</title>
+  <meta name="claude:search"
+    content="Website for Synexis Labs, a blockchain and crypto software company. A clean opening screen with a 3D glass cube gives way to an animated 3D model of each of seven services while the visitor scrolls: wallet, exchange, blockchain, crypto commerce, KYC API, vault and NFC cards. Black to blue gradient look with a moving chain of linked glowing nodes, with a clickable demo of every service, a buyer guide, a comparison, common questions a contact form, a quick chat and a dark or light mode button." />
+  <meta name="description"
+    content="Synexis Labs builds crypto wallets, exchanges, blockchains, crypto commerce, KYC APIs, vaults and NFC metal cards for businesses worldwide." />
+  <meta name="theme-color" content="#01030a" />
+  <meta property="og:title" content="Synexis Labs" />
+  <meta property="og:description" content="Next-gen blockchain and crypto technology solutions." />
+  <script>
+    try {
+      document.documentElement.dataset.mode = localStorage.getItem('synexis-mode') === 'dark' ? 'dark' : 'light'
+    } catch {
+      document.documentElement.dataset.mode = 'dark'
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

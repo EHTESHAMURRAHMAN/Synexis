@@ -1,0 +1,57 @@
+.chapter {
+  display: grid;
+  align-items: center;
+  width: var(--wrap);
+  min-height: 135vh;
+  margin-inline: auto;
+}
+.chapter-copy { width: min(50%, 580px); padding-block: 90px; }
+.chapter-copy { position: relative; }
+.chapter-copy::before { content: ''; position: absolute; z-index: -1; inset: 0 -90px 0 -90px; background: radial-gradient(closest-side, rgb(2 5 10 / .9) 62%, transparent); }
+.chapter h2 { font-size: clamp(30px, 3.5vw, 50px); }
+.chapter-summary { margin-top: 18px; font-size: clamp(18px, 1.45vw, 21px); color: #e0f0fe; }
+.chapter dl { margin: 30px 0 32px; border-top: 1.5px solid rgb(147 200 251 / .55); }
+.chapter dl div { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgb(147 200 251 / .28); }
+.chapter dt { font-weight: 680; color: #93c8fb; }
+.chapter dd { color: #eff7fe; }
+
+.chapter-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.rail {
+  position: fixed;
+  z-index: 5;
+  right: 14px;
+  top: 50%;
+  display: grid;
+  justify-items: end;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+.rail.is-visible { opacity: 1; visibility: visible; }
+.rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; height: 32px; padding-left: 20px; font-size: 14px; font-weight: 620; text-decoration: none; }
+.rail a::after { content: ''; width: 9px; height: 9px; margin: 0 6px; background: #93c8fb; transition: transform .25s, background-color .25s; }
+.rail span { padding: 3px 10px; border-radius: 6px; background: var(--deep); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity .2s; }
+.rail a:hover span, .rail a:focus-visible span { opacity: 1; }
+.rail a:hover::after { transform: scale(1.4); }
+.rail a[aria-current]::after { transform: scale(2) rotate(45deg); background: var(--white); }
+
+@media (max-width: 900px) {
+  .chapter { align-items: end; min-height: 150svh; }
+  .chapter-copy {
+    width: 100%;
+    margin-bottom: 12svh;
+    padding: 24px 20px;
+    border-radius: 20px;
+    background: rgb(3 38 80 / .93);
+    box-shadow: var(--neon);
+  }
+  .chapter-copy::before { content: none; }
+  .chapter h2 { font-size: clamp(25px, 6.6vw, 38px); }
+  .chapter-summary { margin-top: 10px; font-size: 16px; }
+  .chapter dl { margin: 16px 0 20px; }
+  .chapter dl div { grid-template-columns: 104px 1fr; gap: 10px; padding: 9px 0; font-size: 15px; line-height: 1.4; }
+  .chapter .button { flex: 1 1 130px; padding-inline: 14px; }
+  .rail { display: none; }
+}
