@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top" data-stage="0">
       <div className="hero-copy">
-        <h1>Blockchain and crypto technology for global businesses</h1>
+        <h1>Redefining Global Business Through Blockchain & AI</h1>
         <p>We build wallets, exchanges, KYC, custody, payments and cards under your own brand. Buy exactly the service you need.</p>
         <div className="hero-actions">
           <a className="button button-solid" href="#contact">Get a quote</a>
